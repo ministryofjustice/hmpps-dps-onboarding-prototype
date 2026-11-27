@@ -16,10 +16,19 @@
           {% if item.href %}
             <a class="govuk-link govuk-link--no-visited-state dps-card__link" href="{{ item.href }}">{{ item.title }}</a>
           {% else %}
-            {{ staticLink(item.title) }}
+            {{ staticLink(item.title, item.linkClasses or "") }}
           {% endif %}
         </h3>
-        <p class="govuk-body govuk-!-margin-bottom-0">{{ item.description }}</p>
+        {% if item.description %}
+          <p class="govuk-body govuk-!-margin-bottom-0">{{ item.description }}</p>
+        {% endif %}
+        {% if item.links %}
+          <ul class="govuk-list govuk-!-margin-bottom-0">
+            {% for link in item.links %}
+              <li>{{ staticLink(link) }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
       </li>
     {% endfor %}
   </ul>
@@ -40,9 +49,9 @@
 {% endmacro %}
 
 {% macro productHelpLink(text, href, prominent = false) %}
-  <a class="govuk-link govuk-link--no-visited-state{% if prominent %} dps-product-help{% endif %}" href="{{ href }}" target="_blank" rel="noopener">
+  <a class="govuk-link govuk-link--no-visited-state{% if prominent %} dps-product-help{% endif %}"{% if href %} href="{{ href }}" target="_blank" rel="noopener"{% else %} aria-disabled="true"{% endif %}>
     {% if prominent %}<span class="dps-product-help__icon" aria-hidden="true">?</span>{% endif %}
-    <span{% if prominent %} class="dps-product-help__label"{% endif %}>{{ text }}<span class="govuk-visually-hidden"> (opens in a new tab)</span></span>
+    <span{% if prominent %} class="dps-product-help__label"{% endif %}>{{ text }}{% if href %}<span class="govuk-visually-hidden"> (opens in a new tab)</span>{% endif %}</span>
   </a>
 {% endmacro %}
 

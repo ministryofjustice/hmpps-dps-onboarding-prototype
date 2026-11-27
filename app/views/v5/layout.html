@@ -2,16 +2,17 @@
 
 {% set bodyClasses = "dps-prototype dps-service-prototype" %}
 {% set serviceName = "Digital Prison Services" %}
+{% set dpsCaseloadName = "Lincoln (HMP)" %}
 
 {% block pageTitle %}{{ pageName }} – {{ serviceName }}{% endblock %}
 
 {% block header %}
   {% set hideDpsEnvironmentTag = true %}
   {% set headerHtml %}{% include "includes/dps/header.njk" %}{% endset %}
-  {{ headerHtml | staticDpsLinks("/") }}
+  {{ headerHtml | staticDpsLinks("/" if not staticDpsNavigation) }}
 {% endblock %}
 
 {% block footer %}
   {% set footerHtml %}{% include "includes/dps/footer.njk" %}{% endset %}
-  {{ footerHtml | staticDpsLinks(termsUrl) }}
+  {{ footerHtml | staticDpsLinks(termsUrl if not staticDpsNavigation) }}
 {% endblock %}

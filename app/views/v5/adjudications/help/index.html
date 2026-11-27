@@ -1,0 +1,31 @@
+{% extends "../../includes/service-layout.html" %}
+{% from "../../components/macros.njk" import staticLink %}
+{% set pageName = "Help using Adjudications" %}
+{% set serviceMainClasses = "dps-guide" %}
+{% set dpsFooterService = "Adjudications" %}
+{% set dpsTermsLabel = "Terms and conditions" %}
+{% set staticDpsNavigation = true %}
+
+{% block productHelp %}{% endblock %}
+
+{% block serviceContent %}
+  <h1 class="govuk-heading-l">{{ pageName }}</h1>
+  <hr class="govuk-section-break govuk-section-break--visible dps-guide-divider">
+  <div class="dps-guide-grid">
+    <nav class="moj-side-navigation dps-guide-nav" aria-label="Adjudications help">
+      {% for group in navigationGroups %}
+        {% if group.title %}
+          <h2 class="govuk-heading-s">{{ group.title }}</h2>
+        {% endif %}
+        {% if group.topics.length %}
+          <ul class="govuk-list moj-side-navigation__list">
+            {% for topic in group.topics %}
+              <li class="moj-side-navigation__item">{{ staticLink(topic.title) }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      {% endfor %}
+    </nav>
+    <div class="dps-guide-content"></div>
+  </div>
+{% endblock %}

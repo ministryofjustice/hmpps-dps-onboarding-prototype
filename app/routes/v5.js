@@ -5,7 +5,9 @@ const vGet = version + '/'
 
 const walkthroughs = require('../views/' + vGet + 'includes/walkthroughs.json')
 const conciseGuides = require('../views/' + vGet + 'includes/concise-guides.json')
+const adjudicationsNavigation = require('../views/' + vGet + 'adjudications/help/navigation.json')
 
+const adjudications = v + 'adjudications'
 const locations = v + 'locations'
 const help = locations + '/help'
 const practice = help + '/practice'
@@ -14,6 +16,8 @@ const practiceWing = practice + '/wing'
 const practiceCells = practice + '/cells'
 const urls = {
   home: v + 'dps-home',
+  adjudications,
+  adjudicationsHelp: adjudications + '/help',
   locations,
   residential: locations + '/residential',
   help,
@@ -44,6 +48,10 @@ module.exports = router => {
   registerTermsRoutes(router)
 
   router.get(urls.home, (req, res) => res.render(vGet + 'dps-home'))
+  router.get(urls.adjudications, (req, res) => res.render(vGet + 'adjudications/index'))
+  router.get(urls.adjudicationsHelp, (req, res) => res.render(vGet + 'adjudications/help/index', {
+    navigationGroups: adjudicationsNavigation.groups
+  }))
   router.get(locations, (req, res) => res.render(vGet + 'locations/index'))
   router.get(urls.residential, (req, res) => res.render(vGet + 'locations/residential'))
 
