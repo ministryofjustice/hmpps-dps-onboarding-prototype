@@ -2,29 +2,29 @@
   "groups": [
     {
       "topics": [
-        { "slug": "overview", "title": "Adjudications overview" },
-        { "slug": "roles-and-access", "title": "Roles and access" }
+        { "id": "overview", "title": "Adjudications overview" },
+        { "id": "roles-and-access", "title": "Roles and access" }
       ]
     },
     {
       "title": "Reports",
       "topics": [
-        { "slug": "creating-a-report", "title": "Creating a report" },
-        { "slug": "reviewing-reports", "title": "Reviewing reports" },
-        { "slug": "viewing-your-completed-reports", "title": "Viewing your completed reports" }
+        { "id": "creating-a-report", "title": "Creating a report" },
+        { "id": "reviewing-reports", "title": "Reviewing reports" },
+        { "id": "viewing-your-completed-reports", "title": "Viewing your completed reports" }
       ]
     },
     {
       "title": "Manage hearings",
       "topics": [
-        { "slug": "schedule-a-hearing", "title": "Schedule a hearing" },
-        { "slug": "record-the-hearing-outcome", "title": "Record the hearing outcome" }
+        { "id": "schedule-a-hearing", "title": "Schedule a hearing" },
+        { "id": "record-the-hearing-outcome", "title": "Record the hearing outcome" }
       ]
     },
     {
       "title": "Support",
       "topics": [
-        { "slug": "contact-us", "title": "Contact us" }
+        { "id": "contact-us", "title": "Contact us" }
       ]
     }
   ]

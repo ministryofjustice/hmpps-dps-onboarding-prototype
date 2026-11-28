@@ -1,12 +1,6 @@
-{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
-
 {% macro staticLink(text, classes = "") -%}
   <a class="govuk-link govuk-link--no-visited-state {{ classes }}" aria-disabled="true">{{ text }}</a>
 {%- endmacro %}
-
-{% macro linkButton(text, name, value) %}
-  <button class="govuk-link govuk-link--no-visited-state dps-link-button" type="submit" name="{{ name }}" value="{{ value }}">{{ text }}</button>
-{% endmacro %}
 
 {% macro cards(items) %}
   <ul class="govuk-list dps-cards">
@@ -16,7 +10,7 @@
           {% if item.href %}
             <a class="govuk-link govuk-link--no-visited-state dps-card__link" href="{{ item.href }}">{{ item.title }}</a>
           {% else %}
-            {{ staticLink(item.title, item.linkClasses or "") }}
+            {{ staticLink(item.title) }}
           {% endif %}
         </h3>
         {% if item.description %}
@@ -32,20 +26,6 @@
       </li>
     {% endfor %}
   </ul>
-{% endmacro %}
-
-{% macro feedback() %}
-  <div class="dps-feedback">
-    {{ staticLink("Suggest an improvement or report a problem with this service", "govuk-link--inverse govuk-!-font-size-16") }}
-  </div>
-{% endmacro %}
-
-{% macro summaryList(items) %}
-  {% set rows = [] %}
-  {% for item in items %}
-    {% set added = rows.push({ key: {text: item[0]}, value: {text: item[1]} }) %}
-  {% endfor %}
-  {{ govukSummaryList({rows: rows}) }}
 {% endmacro %}
 
 {% macro productHelpLink(text, href, prominent = false) %}

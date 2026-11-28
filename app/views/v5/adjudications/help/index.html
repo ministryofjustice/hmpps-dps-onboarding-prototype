@@ -2,11 +2,6 @@
 {% from "../../components/macros.njk" import staticLink %}
 {% set pageName = "Help using Adjudications" %}
 {% set serviceMainClasses = "dps-guide" %}
-{% set dpsFooterService = "Adjudications" %}
-{% set dpsTermsLabel = "Terms and conditions" %}
-{% set staticDpsNavigation = true %}
-
-{% block productHelp %}{% endblock %}
 
 {% block serviceContent %}
   <h1 class="govuk-heading-l">{{ pageName }}</h1>
@@ -21,7 +16,7 @@
         {% if group.topics.length %}
           <ul class="govuk-list moj-side-navigation__list">
             {% for topic in group.topics %}
-              {% set isCurrentTopic = topic.slug == activeTopic %}
+              {% set isCurrentTopic = topic.id == activeTopic %}
               <li class="moj-side-navigation__item{% if isCurrentTopic %} moj-side-navigation__item--active{% endif %}">
                 {% if isCurrentTopic %}
                   <span aria-current="page">{{ topic.title }}</span>
