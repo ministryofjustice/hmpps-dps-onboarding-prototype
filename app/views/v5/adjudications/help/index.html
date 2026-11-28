@@ -12,15 +12,23 @@
   <h1 class="govuk-heading-l">{{ pageName }}</h1>
   <hr class="govuk-section-break govuk-section-break--visible dps-guide-divider">
   <div class="dps-guide-grid">
-    <nav class="moj-side-navigation dps-guide-nav" aria-label="Adjudications help">
+    <nav class="moj-side-navigation dps-guide-nav" aria-labelledby="adjudications-guide-nav-title">
+      <h2 class="govuk-heading-m" id="adjudications-guide-nav-title">In this guide</h2>
       {% for group in navigationGroups %}
         {% if group.title %}
-          <h2 class="govuk-heading-s">{{ group.title }}</h2>
+          <h3 class="govuk-heading-s">{{ group.title }}</h3>
         {% endif %}
         {% if group.topics.length %}
           <ul class="govuk-list moj-side-navigation__list">
             {% for topic in group.topics %}
-              <li class="moj-side-navigation__item">{{ staticLink(topic.title) }}</li>
+              {% set isCurrentTopic = topic.slug == activeTopic %}
+              <li class="moj-side-navigation__item{% if isCurrentTopic %} moj-side-navigation__item--active{% endif %}">
+                {% if isCurrentTopic %}
+                  <span aria-current="page">{{ topic.title }}</span>
+                {% else %}
+                  {{ staticLink(topic.title) }}
+                {% endif %}
+              </li>
             {% endfor %}
           </ul>
         {% endif %}

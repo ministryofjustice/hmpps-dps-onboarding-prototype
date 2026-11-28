@@ -50,7 +50,8 @@ module.exports = router => {
   router.get(urls.home, (req, res) => res.render(vGet + 'dps-home'))
   router.get(urls.adjudications, (req, res) => res.render(vGet + 'adjudications/index'))
   router.get(urls.adjudicationsHelp, (req, res) => res.render(vGet + 'adjudications/help/index', {
-    navigationGroups: adjudicationsNavigation.groups
+    navigationGroups: adjudicationsNavigation.groups,
+    activeTopic: 'overview'
   }))
   router.get(locations, (req, res) => res.render(vGet + 'locations/index'))
   router.get(urls.residential, (req, res) => res.render(vGet + 'locations/residential'))
