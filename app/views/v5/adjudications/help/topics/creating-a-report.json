@@ -27,7 +27,7 @@
           "image": {
             "file": "check-establishment.png",
             "width": 440,
-            "height": 141,
+            "height": 158,
             "alt": "The question asking if the prisoner is still in this establishment, with Yes and No options."
           }
         },
@@ -40,7 +40,7 @@
           "image": {
             "file": "search-for-prisoner.png",
             "width": 440,
-            "height": 128,
+            "height": 127,
             "alt": "A search for example prisoners using the surname Smith."
           }
         },
@@ -53,7 +53,7 @@
           "image": {
             "file": "select-prisoner.png",
             "width": 440,
-            "height": 123,
+            "height": 126,
             "alt": "Two example search results. Each result shows a prison number and links to View profile and Start a report."
           }
         }
@@ -85,7 +85,7 @@
           "image": {
             "file": "choose-rules.png",
             "width": 440,
-            "height": 167,
+            "height": 181,
             "alt": "The prisoner’s age at the time of the incident and the YOI offences and Adult offences options."
           }
         },
@@ -97,7 +97,7 @@
           "image": {
             "file": "prisoners-role.png",
             "width": 440,
-            "height": 134,
+            "height": 138,
             "alt": "The prisoner’s role question with four options and a Save and continue button."
           }
         }
@@ -125,7 +125,7 @@
           "image": {
             "file": "offence-type.png",
             "width": 440,
-            "height": 244,
+            "height": 233,
             "alt": "The DPS screen for selecting the type of offence."
           }
         },
@@ -138,7 +138,7 @@
           "image": {
             "file": "incident-involvement.png",
             "width": 440,
-            "height": 130,
+            "height": 122,
             "alt": "An example DPS question asking what the incident involved."
           }
         },
@@ -150,7 +150,7 @@
           "image": {
             "file": "what-happened.png",
             "width": 440,
-            "height": 90,
+            "height": 100,
             "alt": "An example of the DPS question asking what happened."
           }
         },
@@ -164,7 +164,7 @@
           "image": {
             "file": "check-offence-details.png",
             "width": 440,
-            "height": 315,
+            "height": 310,
             "alt": "The offence details summary with options to remove an offence or save and continue."
           }
         }
@@ -182,7 +182,7 @@
           "image": {
             "file": "damages.png",
             "width": 440,
-            "height": 172,
+            "height": 179,
             "alt": "The Damages screen with Add damages and Save and continue."
           }
         },
@@ -194,7 +194,7 @@
           "image": {
             "file": "evidence.png",
             "width": 440,
-            "height": 262,
+            "height": 259,
             "alt": "The Evidence screen listing types of evidence and the option to add a piece of evidence."
           }
         },
@@ -206,7 +206,7 @@
           "image": {
             "file": "witnesses.png",
             "width": 440,
-            "height": 172,
+            "height": 179,
             "alt": "The Witnesses screen with Add a witness and Save and continue."
           }
         },
@@ -229,7 +229,7 @@
           "image": {
             "file": "incident-statement.png",
             "width": 440,
-            "height": 405,
+            "height": 420,
             "alt": "The incident statement text box and the Yes and No options for whether the statement is complete."
           }
         }
@@ -247,7 +247,7 @@
           "image": {
             "file": "check-and-submit.png",
             "width": 440,
-            "height": 686,
+            "height": 698,
             "alt": "The check answers summary with Change links and the Accept and place on report button."
           }
         },
@@ -262,7 +262,7 @@
           "image": {
             "file": "report-submitted.png",
             "width": 440,
-            "height": 135,
+            "height": 76,
             "alt": "The green confirmation panel saying the report has been submitted for review."
           }
         }
