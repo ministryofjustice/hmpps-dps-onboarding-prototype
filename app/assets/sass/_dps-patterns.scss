@@ -73,6 +73,13 @@
     padding: 24px 0;
   }
 
+  .dps-top__row--stacked {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: govuk-spacing(6);
+    padding: govuk-spacing(3) 0 govuk-spacing(7);
+  }
+
   .dps-top .govuk-back-link,
   .dps-top .govuk-breadcrumbs {
     margin: 0;
@@ -155,8 +162,15 @@
     margin-bottom: 30px;
   }
 
-  .dps-cards:last-child {
+  .dps-cards:last-child,
+  .dps-cards:has(+ .dps-cards) {
     margin-bottom: 0;
+  }
+
+  .dps-cards + .dps-cards {
+    margin-top: govuk-spacing(7);
+    padding-top: govuk-spacing(7);
+    border-top: 1px solid var(--dps-border);
   }
 
   .dps-cards > li {
@@ -482,8 +496,15 @@
     overflow: visible;
   }
 
-  .dps-guide-nav > :is(h2, h3, hr) {
+  .dps-guide-nav > :is(h2, h3, hr),
+  .dps-guide-nav__subgroups > h4 {
     margin: 0;
+  }
+
+  .dps-guide-nav__subgroups {
+    display: grid;
+    gap: govuk-spacing(4);
+    margin-inline-start: govuk-spacing(3);
   }
 
   .dps-guide-nav .moj-side-navigation__list {
@@ -505,7 +526,8 @@
     text-decoration: underline;
   }
 
-  .dps-guide-nav .moj-side-navigation__item--active > span {
+  .dps-guide-nav .moj-side-navigation__item--active > span,
+  .dps-walkthrough-steps__current {
     display: block;
     padding-left: 12px;
     border-left: 4px solid govuk-functional-colour(link);

@@ -1,0 +1,16 @@
+{% extends "../layout.html" %}
+
+{% block container %}
+<main id="main-content" class="govuk-main-wrapper dps-content {{ serviceMainClasses }}">
+  <div class="govuk-width-container dps-top">
+    <div class="dps-top__row{% if stackServiceNavigation %} dps-top__row--stacked{% endif %}">
+      <div>{% block serviceNavigation %}{% endblock %}</div>
+      {% block productHelp %}{% endblock %}
+    </div>
+  </div>
+  <div class="govuk-width-container">
+    {% block serviceContent %}{% endblock %}
+  </div>
+  {% block afterServiceContent %}{% endblock %}
+</main>
+{% endblock %}

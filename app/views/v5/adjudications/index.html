@@ -1,0 +1,70 @@
+{% extends "../includes/service-layout.html" %}
+{% from "../components/macros.njk" import cards, productHelpLink, staticLink %}
+{% set pageName = "Adjudications" %}
+{% set serviceMainClasses = "dps-landing" %}
+{% set stackServiceNavigation = true %}
+
+{% block serviceNavigation %}
+  <nav class="govuk-breadcrumbs" aria-label="Breadcrumb">
+    <ol class="govuk-breadcrumbs__list">
+      <li class="govuk-breadcrumbs__list-item">
+        {{ staticLink("Digital Prison Services", "govuk-breadcrumbs__link govuk-link--text-colour") }}
+      </li>
+    </ol>
+  </nav>
+{% endblock %}
+
+{% block productHelp %}
+  {{ productHelpLink("Help using Adjudications", urls.adjudicationsHelp, prominent = true) }}
+{% endblock %}
+
+{% block serviceContent %}
+  <section class="dps-welcome" aria-labelledby="adjudications-welcome-title">
+    <div class="dps-welcome__heading">
+      <h2 id="adjudications-welcome-title" class="govuk-heading-m">Learn more about Adjudications</h2>
+      <p class="govuk-body"><a class="govuk-link govuk-link--no-visited-state" href="#" id="dismiss-adjudications-welcome" hidden>Dismiss</a></p>
+    </div>
+    <p class="govuk-body">Learn how to use the service and complete common tasks.</p>
+    <p class="govuk-body">{{ productHelpLink("Learn about how to use Adjudications", urls.adjudicationsHelp) }}</p>
+  </section>
+  <h1 class="govuk-heading-l">Adjudications</h1>
+{% endblock %}
+
+{% block pageScripts %}
+  {{ super() }}
+  <script>
+    const dismissWelcome = document.getElementById('dismiss-adjudications-welcome')
+    dismissWelcome.hidden = false
+    dismissWelcome.addEventListener('click', event => {
+      event.preventDefault()
+      setTimeout(() => {
+        dismissWelcome.closest('.dps-welcome').remove()
+      }, 300)
+    })
+  </script>
+{% endblock %}
+
+{% block afterServiceContent %}
+  <div class="dps-cards-band">
+    <div class="govuk-width-container">
+      {{ cards([
+        { title: "Start a new report", description: "Start creating a new report." },
+        { title: "Continue a report", description: "Continue a report that you have already started." },
+        { title: "Your completed reports", description: "View your completed reports. You can also make changes to a report for up to 48 hours, unless the report has been accepted by the reviewer." }
+      ]) }}
+      {{ cards([
+        { title: "Reports from " + dpsCaseloadName, links: ["Awaiting review (0)"] },
+        { title: "Reports for people transferred in or out (0)", links: ["To review after a transfer in (0)", "To update for a transfer out (0)"] },
+        { title: "Manage hearings and enter outcomes", links: ["Hearings to be scheduled (0)"] }
+      ]) }}
+      {{ cards([
+        { title: "Print notice of being placed on report", description: "Print the notice of being placed on report and adjudications process guidance (DIS 1 and 2) for a prisoner." },
+        { title: "Confirm notice of being placed on report was issued", description: "Enter when a prisoner was given the notice of being placed on report (DIS 1)." },
+        { title: "View hearing outcomes", description: "View the outcomes of adjudication hearings. Where a charge was proved, check details of punishments given and money owed for damages." }
+      ]) }}
+      {{ cards([
+        { title: "Adjudications data", description: "Charts and data for adjudications in this establishment, including by location and different prisoner characteristics." }
+      ]) }}
+    </div>
+  </div>
+{% endblock %}

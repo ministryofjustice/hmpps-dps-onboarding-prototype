@@ -1,0 +1,75 @@
+{% extends "../includes/service-layout.html" %}
+{% from "../components/macros.njk" import staticLink %}
+{% set pageName = guideTitle %}
+{% set serviceMainClasses = "dps-guide" %}
+
+{% macro topicList(topics, activeTopic, topicUrls) %}
+  {% if topics.length %}
+    <ul class="govuk-list moj-side-navigation__list">
+      {% for topic in topics %}
+        {% set isCurrentTopic = topic.id == activeTopic %}
+        <li class="moj-side-navigation__item{% if isCurrentTopic %} moj-side-navigation__item--active{% endif %}">
+          {% if isCurrentTopic %}
+            <span aria-current="page">{{ topic.title }}</span>
+          {% elif topicUrls[topic.id] %}
+            <a class="govuk-link govuk-link--no-visited-state" href="{{ topicUrls[topic.id] }}">{{ topic.title }}</a>
+          {% else %}
+            {{ staticLink(topic.title) }}
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endmacro %}
+
+{% block pageTitle %}{{ topicContent.title }} – {{ pageName }}{% endblock %}
+
+{% block serviceContent %}
+  <h1 class="govuk-heading-l">{{ pageName }}</h1>
+  <hr class="govuk-section-break govuk-section-break--visible dps-guide-divider">
+  <div class="dps-guide-grid">
+    <nav class="moj-side-navigation dps-guide-nav" aria-labelledby="dps-guide-nav-title">
+      <h2 class="govuk-heading-m" id="dps-guide-nav-title">In this guide</h2>
+      {% for group in navigationGroups %}
+        {% if group.title %}
+          <h3 class="govuk-heading-s">{{ group.title }}</h3>
+        {% endif %}
+        {{ topicList(group.topics, activeTopic, topicUrls) }}
+        {% if group.subgroups.length %}
+          <div class="dps-guide-nav__subgroups">
+            {% for subgroup in group.subgroups %}
+              <h4 class="govuk-heading-s">{{ subgroup.title }}</h4>
+              {{ topicList(subgroup.topics, activeTopic, topicUrls) }}
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </nav>
+    <div class="dps-guide-content">
+      <h2 class="govuk-heading-l">{{ topicContent.title }}</h2>
+      {% block guideContent %}
+        {% if topicContent.intro %}
+          <p class="govuk-body">{{ topicContent.intro }}</p>
+        {% endif %}
+        {% for paragraph in topicContent.paragraphs %}
+          <p class="govuk-body">{{ paragraph }}</p>
+        {% endfor %}
+        {% for section in topicContent.sections %}
+          <h3 class="govuk-heading-m">{{ section.heading }}</h3>
+          <p class="govuk-body">{{ section.intro }}</p>
+          {% if section.items.length %}
+            <ul class="govuk-list govuk-list--bullet">
+              {% for item in section.items %}
+                <li>{{ item }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        {% endfor %}
+        {% if topicContent.closing %}
+          {% set closing = topicContent.closing %}
+          <p class="govuk-body">{{ closing.before }} <a class="govuk-link govuk-link--no-visited-state" href="{{ closing.href or topicUrls[closing.topicId] }}">{{ closing.linkText }}</a>{{ closing.after }}</p>
+        {% endif %}
+      {% endblock %}
+    </div>
+  </div>
+{% endblock %}
