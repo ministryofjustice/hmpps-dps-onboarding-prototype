@@ -496,8 +496,15 @@
     overflow: visible;
   }
 
-  .dps-guide-nav > :is(h2, h3, hr) {
+  .dps-guide-nav > :is(h2, h3, hr),
+  .dps-guide-nav__subgroups > h4 {
     margin: 0;
+  }
+
+  .dps-guide-nav__subgroups {
+    display: grid;
+    gap: govuk-spacing(4);
+    margin-inline-start: govuk-spacing(3);
   }
 
   .dps-guide-nav .moj-side-navigation__list {
@@ -519,7 +526,8 @@
     text-decoration: underline;
   }
 
-  .dps-guide-nav .moj-side-navigation__item--active > span {
+  .dps-guide-nav .moj-side-navigation__item--active > span,
+  .dps-walkthrough-steps__current {
     display: block;
     padding-left: 12px;
     border-left: 4px solid govuk-functional-colour(link);

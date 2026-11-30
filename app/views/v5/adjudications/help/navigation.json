@@ -3,22 +3,29 @@
     {
       "topics": [
         { "id": "overview", "title": "Adjudications overview" },
+        { "id": "how-adjudications-work", "title": "How adjudications work" },
+        { "id": "policy-and-rules", "title": "Policy and rules" },
         { "id": "roles-and-access", "title": "Roles and access" }
       ]
     },
     {
-      "title": "Reports",
-      "topics": [
-        { "id": "creating-a-report", "title": "Creating a report" },
-        { "id": "reviewing-reports", "title": "Reviewing reports" },
-        { "id": "viewing-your-completed-reports", "title": "Viewing your completed reports" }
-      ]
-    },
-    {
-      "title": "Manage hearings",
-      "topics": [
-        { "id": "schedule-a-hearing", "title": "Schedule a hearing" },
-        { "id": "record-the-hearing-outcome", "title": "Record the hearing outcome" }
+      "title": "Complete tasks",
+      "subgroups": [
+        {
+          "title": "Reports",
+          "topics": [
+            { "id": "creating-a-report", "title": "Creating a report" },
+            { "id": "reviewing-reports", "title": "Reviewing reports" },
+            { "id": "viewing-your-completed-reports", "title": "Viewing your completed reports" }
+          ]
+        },
+        {
+          "title": "Manage hearings",
+          "topics": [
+            { "id": "schedule-a-hearing", "title": "Schedule a hearing" },
+            { "id": "record-the-hearing-outcome", "title": "Record the hearing outcome" }
+          ]
+        }
       ]
     },
     {

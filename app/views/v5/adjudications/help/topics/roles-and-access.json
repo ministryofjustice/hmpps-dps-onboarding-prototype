@@ -1,0 +1,27 @@
+{
+  "title": "Roles and access",
+  "sections": [
+    {
+      "heading": "Create and manage your reports",
+      "intro": "Everyone who uses DPS can:",
+      "items": [
+        "start and submit a report",
+        "continue a report you’ve already started",
+        "view your completed reports and check their progress"
+      ]
+    },
+    {
+      "heading": "Review reports and manage hearings",
+      "intro": "You need the Adjudications Reviewer role in DPS to:",
+      "items": [
+        "review reports and accept them, reject them or ask for more information",
+        "schedule hearings",
+        "record hearing outcomes"
+      ]
+    },
+    {
+      "heading": "Get access",
+      "intro": "If you cannot see a task you need, follow your prison’s process for requesting access."
+    }
+  ]
+}

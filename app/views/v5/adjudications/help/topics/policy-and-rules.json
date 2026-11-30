@@ -1,0 +1,24 @@
+{
+  "title": "Policy and rules",
+  "intro": "The policy covers how to lay a charge, give a prisoner their notice of report and arrange a hearing. It also explains prisoners’ rights during the process.",
+  "sections": [
+    {
+      "heading": "Get advice about a charge",
+      "intro": "If you’re unsure whether to lay a charge or which charge to use, ask your Adjudication Liaison Officer. In the notice of report, describe the incident clearly enough for the prisoner to understand what is alleged and respond."
+    },
+    {
+      "heading": "Give the prisoner the notice of report in time",
+      "intro": "Giving the prisoner the notice of report (DIS1) lays the charge. Give them the notice as soon as possible and within 48 hours of discovering the alleged offence, except in exceptional circumstances. The issuing officer must record the date and time of issue in DPS."
+    },
+    {
+      "heading": "Explain the process and give the prisoner time to prepare",
+      "intro": "Give the prisoner the adjudication information sheet and prisoner’s statement (DIS2). You should give them an Easy Read version where needed. Use an interpreter or provide extra support where necessary. The prisoner must receive the notice of report at least 2 hours before the initial hearing opens."
+    }
+  ],
+  "closing": {
+    "before": "Read the",
+    "linkText": "prisoner discipline procedures (adjudications) policy framework",
+    "href": "https://www.gov.uk/government/publications/prisoner-discipline-procedures-adjudications-policy-framework",
+    "after": "."
+  }
+}

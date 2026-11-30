@@ -1,0 +1,23 @@
+{
+  "title": "Adjudications overview",
+  "intro": "Use Adjudications in Digital Prison Services (DPS) to manage reports and hearings about alleged breaches of prison rules.",
+  "sections": [
+    {
+      "heading": "What you can do",
+      "intro": "Depending on your role, you can:",
+      "items": [
+        "start a report, continue a draft or view your completed reports",
+        "review reports and accept them, reject them or ask for more information",
+        "print the notice of report (DIS1) and the adjudication information sheet and prisoner’s statement (DIS2)",
+        "schedule hearings and record their outcomes",
+        "view adjudications data for your prison"
+      ]
+    }
+  ],
+  "closing": {
+    "before": "See",
+    "topicId": "roles-and-access",
+    "linkText": "Roles and access",
+    "after": " to find out what access you need."
+  }
+}
