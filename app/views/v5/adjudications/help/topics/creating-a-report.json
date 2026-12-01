@@ -145,9 +145,10 @@
           }
         },
         {
-          "title": "Describe what happened",
+          "title": "Incident details",
           "blocks": [
-            "Select the description that matches what happened, then select Continue."
+            "What screens and options you see will depend on the type of offence.",
+            "Select the options that correspond to the incident, then select Continue."
           ],
           "image": {
             "file": "what-happened.png",
@@ -216,7 +217,7 @@
           "blocks": [
             "This statement may be read out at the hearing. The prisoner may also ask questions about it.",
             "Describe the incident clearly and in plain English. Avoid jargon, abbreviations and technical terms",
-            "Describe what happened in the order it happened. Include these details.",
+            "Describe what happened in the order it happened. Include these details:",
             {
               "items": [
                 "the prisoner’s name and the names of anyone else involved",
