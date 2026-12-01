@@ -1,5 +1,6 @@
 {
-  "title": "Create a report",
+  "title": "Creating a report",
+  "titleIsPrimary": true,
   "walkthrough": [
     {
       "title": "Find the prisoner",
@@ -7,7 +8,8 @@
         {
           "title": "Open Adjudications",
           "blocks": [
-            "Open Adjudications from the DPS homepage. Select Start a new report."
+            "Sign in to DPS and select Adjudications on the homepage or in the top navigation bar.",
+            "Select Start a new report."
           ],
           "image": {
             "file": "start-a-new-report.png",
@@ -19,9 +21,9 @@
         {
           "title": "Check if the prisoner is still at your prison",
           "blocks": [
-            "Select Yes if the prisoner is still at your prison.",
-            "If they’ve been transferred or are in transit, select No, they have been transferred or are in transit.",
-            "If you’re unsure, check the prisoner’s current status before you continue.",
+            "Select Yes if they are still in your prison.",
+            "If they're temporarily out under escort, for example, at court or in hospital, select Yes.",
+            "Select No only if they've been formally transferred to a different establishment or are in transit (travelling there).",
             "Select Save and continue."
           ],
           "image": {
@@ -34,8 +36,8 @@
         {
           "title": "Search for the prisoner",
           "blocks": [
-            "Enter the prisoner’s name or prison number. You can enter part of their name.",
-            "Select Search."
+            "Enter the prisoner’s name or prison number. You do not need to enter their name in full.",
+            "Then select Search."
           ],
           "image": {
             "file": "search-for-prisoner.png",
@@ -47,8 +49,8 @@
         {
           "title": "Select the prisoner",
           "blocks": [
-            "Check the prison number in the results. Select Start a report for the right prisoner.",
-            "Select View profile if you need to check more details."
+            "Find the prisoner in the results and select Start a report.",
+            "If you need to check their details, select View profile."
           ],
           "image": {
             "file": "select-prisoner.png",
@@ -65,9 +67,9 @@
         {
           "title": "Record when and where it happened",
           "blocks": [
-            "Enter the date, time and location of the incident.",
-            "If the incident was discovered later, select No for ‘Was the incident discovered at the same time?’ Then enter the date and time it was discovered.",
-            "Select Save and continue."
+            "Enter when and where the incident took place, and when it was discovered.",
+            "If the incident was found after it happened, for example during a cell search, select 'No' and add the time.",
+            "You must give a copy of this report to the prisoner within 48 hours of the incident being discovered."
           ],
           "image": {
             "file": "incident-details.png",
@@ -172,12 +174,11 @@
     },
     {
       "title": "Add supporting information and a statement",
-      "intro": "Add details of any damage, evidence or witnesses relevant to the report. Select Save and continue on each screen, even if there’s nothing to add.",
       "rows": [
         {
           "title": "Record damage",
           "blocks": [
-            "Select Add damages to record what was damaged."
+            "If there are damages, select Add damages. Otherwise, select Save and continue."
           ],
           "image": {
             "file": "damages.png",
@@ -189,7 +190,7 @@
         {
           "title": "Add evidence",
           "blocks": [
-            "Select Add a piece of evidence."
+            "If there is evidence, select Add a piece of evidence. Otherwise, select Save and continue."
           ],
           "image": {
             "file": "evidence.png",
@@ -201,7 +202,7 @@
         {
           "title": "Add witnesses",
           "blocks": [
-            "Select Add a witness."
+            "If there are witnesses, select Add a witness. Otherwise, select Save and continue."
           ],
           "image": {
             "file": "witnesses.png",
@@ -214,6 +215,7 @@
           "title": "Write the incident statement",
           "blocks": [
             "This statement may be read out at the hearing. The prisoner may also ask questions about it.",
+            "Describe the incident clearly and in plain English. Avoid jargon, abbreviations and technical terms",
             "Describe what happened in the order it happened. Include these details.",
             {
               "items": [
@@ -224,7 +226,8 @@
             },
             "If you include anything someone else told you, say who told you. If you’re unsure about a detail, say so.",
             { "heading": "Is the statement complete?" },
-            "Select No if you need to finish the statement later, or Yes if it’s complete. Then select Save and continue."
+            "You can save an unfinished statement and return to it later by selecting No then Save and continue.",
+            "Select Yes when it is complete, then Save and continue."
           ],
           "image": {
             "file": "incident-statement.png",
@@ -242,7 +245,7 @@
           "title": "Check and submit the report",
           "blocks": [
             "You can check your answers before submitting the report.",
-            "Select Change to correct anything, then Accept and place on report when the report is complete."
+            "Select Change to correct anything. Then Accept and place on report when the report is complete."
           ],
           "image": {
             "file": "check-and-submit.png",

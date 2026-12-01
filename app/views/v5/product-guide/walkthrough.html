@@ -5,6 +5,9 @@
   {% set section = sections[sectionIndex] %}
   {% set previous = sections[sectionIndex - 1] %}
   {% set next = sections[sectionIndex + 1] %}
+  {% set sectionHeading = "h2" if topicContent.titleIsPrimary else "h3" %}
+  {% set stepHeading = "h3" if topicContent.titleIsPrimary else "h4" %}
+  {% set stepSubheading = "h4" if topicContent.titleIsPrimary else "h5" %}
 
   <ol class="govuk-list dps-walkthrough-steps" aria-label="Sections in this walkthrough">
     {% for entry in sections %}
@@ -22,10 +25,10 @@
 
   <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
 
-  <h3 class="govuk-heading-m">
+  <{{ sectionHeading }} class="govuk-heading-m">
     <span class="govuk-caption-m">Section {{ sectionIndex + 1 }} of {{ sections.length }}</span>
     {{ section.title }}
-  </h3>
+  </{{ sectionHeading }}>
   {% if section.intro %}
     <p class="govuk-body">{{ section.intro }}</p>
   {% endif %}
@@ -33,10 +36,10 @@
   {% for item in section.rows %}
     <section class="dps-guide-example">
       <div>
-        <h4 class="govuk-heading-m">{{ item.title }}</h4>
+        <{{ stepHeading }} class="govuk-heading-m">{{ item.title }}</{{ stepHeading }}>
         {% for block in item.blocks %}
           {% if block.heading %}
-            <h5 class="govuk-heading-s">{{ block.heading }}</h5>
+            <{{ stepSubheading }} class="govuk-heading-s">{{ block.heading }}</{{ stepSubheading }}>
           {% elif block.items %}
             <ul class="govuk-list govuk-list--bullet">
               {% for bullet in block.items %}
@@ -56,7 +59,7 @@
 
   {% if section.action %}
     <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
-    <h4 class="govuk-heading-m">{{ section.action.heading }}</h4>
+    <{{ stepHeading }} class="govuk-heading-m">{{ section.action.heading }}</{{ stepHeading }}>
     <p class="govuk-body">{{ section.action.body }}</p>
     {{ govukButton({ text: section.action.text, href: section.action.href }) }}
   {% endif %}
