@@ -3,8 +3,6 @@
     {
       "topics": [
         { "id": "overview", "title": "Adjudications overview" },
-        { "id": "how-adjudications-work", "title": "How adjudications work" },
-        { "id": "policy-and-rules", "title": "Policy and rules" },
         { "id": "roles-and-access", "title": "Roles and access" }
       ]
     },

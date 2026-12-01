@@ -25,7 +25,12 @@
 {% block pageTitle %}{{ topicContent.title }} – {{ pageName }}{% endblock %}
 
 {% block serviceContent %}
-  <h1 class="govuk-heading-l">{{ pageName }}</h1>
+  {% set titleIsPrimary = activeTopic == "overview" or topicContent.titleIsPrimary %}
+  {% if titleIsPrimary %}
+    <p class="govuk-heading-l govuk-!-margin-bottom-0">{{ pageName }}</p>
+  {% else %}
+    <h1 class="govuk-heading-l">{{ pageName }}</h1>
+  {% endif %}
   <hr class="govuk-section-break govuk-section-break--visible dps-guide-divider">
   <div class="dps-guide-grid">
     <nav class="moj-side-navigation dps-guide-nav" aria-labelledby="dps-guide-nav-title">
@@ -46,7 +51,11 @@
       {% endfor %}
     </nav>
     <div class="dps-guide-content">
-      <h2 class="govuk-heading-l">{{ topicContent.title }}</h2>
+      {% if titleIsPrimary %}
+        <h1 class="govuk-heading-l govuk-!-margin-bottom-6">{{ topicContent.title }}</h1>
+      {% else %}
+        <h2 class="govuk-heading-l">{{ topicContent.title }}</h2>
+      {% endif %}
       {% block guideContent %}
         {% if topicContent.intro %}
           <p class="govuk-body">{{ topicContent.intro }}</p>
@@ -54,9 +63,17 @@
         {% for paragraph in topicContent.paragraphs %}
           <p class="govuk-body">{{ paragraph }}</p>
         {% endfor %}
+        {% set sectionHeading = "h2" if titleIsPrimary else "h3" %}
         {% for section in topicContent.sections %}
-          <h3 class="govuk-heading-m">{{ section.heading }}</h3>
-          <p class="govuk-body">{{ section.intro }}</p>
+          {% if section.heading %}
+            <{{ sectionHeading }} class="govuk-heading-m">{{ section.heading }}</{{ sectionHeading }}>
+          {% endif %}
+          {% if section.intro %}
+            <p class="govuk-body">{{ section.intro }}</p>
+          {% endif %}
+          {% for paragraph in section.paragraphs %}
+            <p class="govuk-body">{{ paragraph }}</p>
+          {% endfor %}
           {% if section.items.length %}
             <ul class="govuk-list govuk-list--bullet">
               {% for item in section.items %}
@@ -67,7 +84,7 @@
         {% endfor %}
         {% if topicContent.closing %}
           {% set closing = topicContent.closing %}
-          <p class="govuk-body">{{ closing.before }} <a class="govuk-link govuk-link--no-visited-state" href="{{ closing.href or topicUrls[closing.topicId] }}">{{ closing.linkText }}</a>{{ closing.after }}</p>
+          <p class="govuk-body">{{ closing.before }} <a class="govuk-link govuk-link--no-visited-state" href="{{ closing.href or topicUrls[closing.topicId] }}"{% if closing.opensInNewTab %} target="_blank" rel="noopener"{% endif %}>{{ closing.linkText }}</a>{{ closing.after }}</p>
         {% endif %}
       {% endblock %}
     </div>

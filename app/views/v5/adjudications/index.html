@@ -21,11 +21,14 @@
 {% block serviceContent %}
   <section class="dps-welcome" aria-labelledby="adjudications-welcome-title">
     <div class="dps-welcome__heading">
-      <h2 id="adjudications-welcome-title" class="govuk-heading-m">Learn more about Adjudications</h2>
+      <h2 id="adjudications-welcome-title" class="govuk-heading-m">Learn about adjudications</h2>
       <p class="govuk-body"><a class="govuk-link govuk-link--no-visited-state" href="#" id="dismiss-adjudications-welcome" hidden>Dismiss</a></p>
     </div>
-    <p class="govuk-body">Learn how to use the service and complete common tasks.</p>
-    <p class="govuk-body">{{ productHelpLink("Learn about how to use Adjudications", urls.adjudicationsHelp) }}</p>
+    <p class="govuk-body">
+      Adjudication is the process for deciding whether a prisoner has broken prison rules.<br>
+      Learn how to use the service and complete common tasks.
+    </p>
+    <p class="govuk-body">{{ productHelpLink("Help using Adjudications", urls.adjudicationsHelp) }}</p>
   </section>
   <h1 class="govuk-heading-l">Adjudications</h1>
 {% endblock %}

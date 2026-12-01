@@ -8,10 +8,8 @@ const adjudicationsHelpData = '../views/' + vGet + adjudicationsProductId + '/he
 const adjudicationsNavigation = require(adjudicationsHelpData + '/navigation.json')
 const adjudicationsTopics = {
   overview: require(adjudicationsHelpData + '/topics/overview.json'),
-  'how-adjudications-work': require(adjudicationsHelpData + '/topics/how-adjudications-work.json'),
   'roles-and-access': require(adjudicationsHelpData + '/topics/roles-and-access.json'),
   'creating-a-report': require(adjudicationsHelpData + '/topics/creating-a-report.json'),
-  'policy-and-rules': require(adjudicationsHelpData + '/topics/policy-and-rules.json'),
   'contact-us': require(adjudicationsHelpData + '/topics/contact-us.json')
 }
 
