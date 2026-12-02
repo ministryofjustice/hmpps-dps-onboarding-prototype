@@ -5,6 +5,18 @@
         { "id": "overview", "title": "Official visits overview" },
         { "id": "roles-and-access", "title": "Roles and access" }
       ]
+    },
+    {
+      "title": "Complete tasks",
+      "topics": [
+        { "id": "booking-an-official-visit", "title": "Booking an official visit" }
+      ]
+    },
+    {
+      "title": "Support",
+      "topics": [
+        { "id": "contact-us", "title": "Contact" }
+      ]
     }
   ]
 }

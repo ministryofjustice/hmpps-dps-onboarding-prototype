@@ -69,7 +69,9 @@ module.exports = router => {
       navigation: require(officialVisitsHelpData + '/navigation.json'),
       topics: {
         overview: require(officialVisitsHelpData + '/topics/overview.json'),
-        'roles-and-access': require(officialVisitsHelpData + '/topics/roles-and-access.json')
+        'roles-and-access': require(officialVisitsHelpData + '/topics/roles-and-access.json'),
+        'booking-an-official-visit': require(officialVisitsHelpData + '/topics/booking-an-official-visit.json'),
+        'contact-us': require(officialVisitsHelpData + '/topics/contact-us.json')
       }
     })
   }

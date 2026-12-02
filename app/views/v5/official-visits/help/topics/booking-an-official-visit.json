@@ -1,0 +1,204 @@
+{
+  "title": "Booking an official visit",
+  "titleIsPrimary": true,
+  "walkthrough": [
+    {
+      "title": "Find the prisoner",
+      "rows": [
+        {
+          "title": "Open Official Visits",
+          "blocks": [
+            "Open Official Visits from the DPS homepage. Select Book an official visit."
+          ],
+          "image": {
+            "file": "book-an-official-visit.png",
+            "width": 440,
+            "height": 229,
+            "alt": "The Book an official visit tile on the Official Visits homepage."
+          }
+        },
+        {
+          "title": "Search for the prisoner",
+          "blocks": [
+            "Enter the prisoner’s name or prison number, then select Search."
+          ],
+          "image": {
+            "file": "search-for-prisoner.png",
+            "width": 440,
+            "height": 251,
+            "alt": "The prisoner search field with a surname entered and the Search button."
+          }
+        },
+        {
+          "title": "Select the prisoner",
+          "blocks": [
+            "Check the prison number in the results to make sure you have the right person. Select Select this prisoner for that result.",
+            "If you need to check more details, select the prisoner’s name to open their profile in a new tab."
+          ],
+          "image": {
+            "file": "select-prisoner.png",
+            "width": 440,
+            "height": 211,
+            "alt": "Search results showing prison numbers, dates of birth and a Select this prisoner link for each result."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Choose the visit type, date and time",
+      "rows": [
+        {
+          "title": "Choose the visit type",
+          "blocks": [
+            "Select In person, Video or Phone."
+          ],
+          "image": {
+            "file": "choose-visit-type.png",
+            "width": 440,
+            "height": 308,
+            "alt": "The visit type options with In person selected."
+          }
+        },
+        {
+          "title": "Choose a date",
+          "blocks": [
+            "Select the date of the visit on the calendar."
+          ],
+          "image": {
+            "file": "choose-visit-date.png",
+            "width": 440,
+            "height": 418,
+            "alt": "The visit calendar showing the selected date."
+          }
+        },
+        {
+          "title": "Choose a time slot",
+          "blocks": [
+            "Check the prisoner’s schedule for that date. Select an available time slot at the location you need, then select Continue."
+          ],
+          "image": {
+            "file": "choose-time-slot.png",
+            "width": 440,
+            "height": 219,
+            "alt": "The prisoner’s schedule and an available time slot showing the time and room."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Select visitors",
+      "rows": [
+        {
+          "title": "Choose visitors from the approved contacts list",
+          "blocks": [
+            "Check any restrictions shown for the prisoner and visitors. Select the checkbox next to each visitor you want to add, then select Continue.",
+            "If a visitor is missing from the list, select view and add new contacts. The visitor must be an approved official contact before you can add them to the booking."
+          ],
+          "image": {
+            "file": "select-official-visitors.png",
+            "width": 440,
+            "height": 337,
+            "alt": "The approved official contacts list showing a selected visitor, restrictions and the view and add new contacts link."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Add optional information",
+      "intro": "These steps are optional. Select Continue on each screen if you have nothing to add.",
+      "rows": [
+        {
+          "title": "Record any assistance visitors need",
+          "blocks": [
+            "Select the checkbox next to each visitor who needs assistance, then select Continue."
+          ],
+          "image": {
+            "file": "visitor-assistance.png",
+            "width": 440,
+            "height": 129,
+            "alt": "The optional assistance question with a checkbox next to the visitor’s name."
+          }
+        },
+        {
+          "title": "Add further visitor details",
+          "blocks": [
+            "Enter any other important information about a visitor, then select Continue. You can add equipment details on the next screen."
+          ],
+          "image": {
+            "file": "further-visitor-details.png",
+            "width": 440,
+            "height": 211,
+            "alt": "The optional Further visitor details text box and Continue button."
+          }
+        },
+        {
+          "title": "Record any equipment visitors will bring",
+          "blocks": [
+            "Select the checkbox next to each visitor who will bring equipment, then select Continue to add details."
+          ],
+          "image": {
+            "file": "visitor-equipment.png",
+            "width": 440,
+            "height": 134,
+            "alt": "The optional equipment question with a checkbox next to the visitor’s name."
+          }
+        },
+        {
+          "title": "Add notes for staff or the prisoner",
+          "blocks": [
+            "Use Notes for staff or Notes for prisoner to record information for the people who need it. Then select Continue."
+          ],
+          "image": {
+            "file": "notes-for-staff-and-prisoner.png",
+            "width": 440,
+            "height": 348,
+            "alt": "Separate optional text boxes for staff notes and prisoner notes."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check and book the visit",
+      "rows": [
+        {
+          "title": "Check the visit details",
+          "blocks": [
+            "Check the prisoner, visit type, date, time, location and any notes."
+          ],
+          "image": {
+            "file": "check-visit-details.png",
+            "width": 440,
+            "height": 377,
+            "alt": "The visit details summary with Change links."
+          }
+        },
+        {
+          "title": "Check the visitor details and book",
+          "blocks": [
+            "Check who is attending and review any assistance, equipment or restrictions shown.",
+            "If the details are correct, select Create official visit."
+          ],
+          "image": {
+            "file": "check-visitors-and-book.png",
+            "width": 440,
+            "height": 369,
+            "alt": "The visitor details summary, restrictions and Create official visit button."
+          }
+        },
+        {
+          "title": "Check the booking confirmation",
+          "blocks": [
+            "Check the details on the confirmation page.",
+            "You can send an email confirmation. You can also view the visit, schedule another visit or print a movement slip."
+          ],
+          "image": {
+            "file": "visit-booked.png",
+            "width": 440,
+            "height": 391,
+            "alt": "The booking confirmation panel, visit summary and options to send an email, view the visit, schedule another visit or print a movement slip."
+          }
+        }
+      ]
+    }
+  ]
+}
