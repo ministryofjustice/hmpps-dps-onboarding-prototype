@@ -1,0 +1,10 @@
+{
+  "groups": [
+    {
+      "topics": [
+        { "id": "overview", "title": "Official visits overview" },
+        { "id": "roles-and-access", "title": "Roles and access" }
+      ]
+    }
+  ]
+}

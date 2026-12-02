@@ -13,6 +13,9 @@ const adjudicationsTopics = {
   'contact-us': require(adjudicationsHelpData + '/topics/contact-us.json')
 }
 
+const officialVisitsProductId = 'official-visits'
+const officialVisitsHelpData = '../views/' + vGet + officialVisitsProductId + '/help'
+
 function registerProductGuide(router, { productId, title, navigation, topics }) {
   const helpUrl = v + productId + '/help'
   const guideView = vGet + 'product-guide'
@@ -53,14 +56,25 @@ module.exports = router => {
   const urls = {
     home: v + 'dps-home',
     adjudications: v + adjudicationsProductId,
+    officialVisits: v + officialVisitsProductId,
     adjudicationsHelp: registerProductGuide(router, {
       productId: adjudicationsProductId,
       title: 'Help using Adjudications',
       navigation: adjudicationsNavigation,
       topics: adjudicationsTopics
+    }),
+    officialVisitsHelp: registerProductGuide(router, {
+      productId: officialVisitsProductId,
+      title: 'Help using Official Visits',
+      navigation: require(officialVisitsHelpData + '/navigation.json'),
+      topics: {
+        overview: require(officialVisitsHelpData + '/topics/overview.json'),
+        'roles-and-access': require(officialVisitsHelpData + '/topics/roles-and-access.json')
+      }
     })
   }
 
   router.get(urls.home, (req, res) => res.render(vGet + 'dps-home', { urls }))
   router.get(urls.adjudications, (req, res) => res.render(vGet + adjudicationsProductId + '/index', { urls }))
+  router.get(urls.officialVisits, (req, res) => res.render(vGet + officialVisitsProductId + '/index', { urls }))
 }
