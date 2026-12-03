@@ -1,0 +1,63 @@
+{% extends "../includes/service-layout.html" %}
+{% from "../components/macros.njk" import cards, productHelpLink, staticLink %}
+{% set pageName = "Official visits" %}
+{% set serviceMainClasses = "dps-landing" %}
+{% set stackServiceNavigation = true %}
+
+{% block serviceNavigation %}
+  <nav class="govuk-breadcrumbs" aria-label="Breadcrumb">
+    <ol class="govuk-breadcrumbs__list">
+      <li class="govuk-breadcrumbs__list-item">
+        {{ staticLink("Digital Prison Services", "govuk-breadcrumbs__link govuk-link--text-colour") }}
+      </li>
+    </ol>
+  </nav>
+{% endblock %}
+
+{% block productHelp %}
+  {{ productHelpLink("Help using Official Visits", urls.officialVisitsHelp, prominent = true) }}
+{% endblock %}
+
+{% block serviceContent %}
+  <section class="dps-welcome" aria-labelledby="official-visits-welcome-title">
+    <div class="dps-welcome__heading">
+      <h2 id="official-visits-welcome-title" class="govuk-heading-m">Learn about official visits</h2>
+      <p class="govuk-body"><a class="govuk-link govuk-link--no-visited-state" href="#" id="dismiss-official-visits-welcome" hidden>Dismiss</a></p>
+    </div>
+    <p class="govuk-body">
+      Book and manage in-person, video or phone visits with approved contacts.<br>
+      Learn how to use the service and complete common tasks.
+    </p>
+    <p class="govuk-body">{{ productHelpLink("Help using Official Visits", urls.officialVisitsHelp) }}</p>
+  </section>
+  <h1 class="govuk-heading-l">{{ pageName }}</h1>
+{% endblock %}
+
+{% block pageScripts %}
+  {{ super() }}
+  <script>
+    const dismissWelcome = document.getElementById('dismiss-official-visits-welcome')
+    dismissWelcome.hidden = false
+    dismissWelcome.addEventListener('click', event => {
+      event.preventDefault()
+      setTimeout(() => {
+        dismissWelcome.closest('.dps-welcome').remove()
+      }, 300)
+    })
+  </script>
+{% endblock %}
+
+{% block afterServiceContent %}
+  <div class="dps-cards-band">
+    <div class="govuk-width-container">
+      {{ cards([
+        { title: "Book an official visit", description: "Book in-person, video or phone visits with approved contacts." },
+        { title: "Manage official visits", description: "View existing official visits and cancel, complete or update visit details." },
+        { title: "Official visiting schedule", description: "View existing official visiting times and create new visit time slots and locations." }
+      ]) }}
+      {{ cards([
+        { title: "View official visits emails", description: "View the status of emails sent to visitors." }
+      ]) }}
+    </div>
+  </div>
+{% endblock %}

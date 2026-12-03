@@ -475,6 +475,15 @@
     min-width: 0;
   }
 
+  .dps-guide-content--markdown img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .dps-guide-content--markdown .dps-guide-example img {
+    max-width: min(100%, 440px);
+  }
+
   .dps-guide {
     padding-bottom: 60px;
   }
