@@ -1,23 +1,16 @@
 {% extends "./index.html" %}
-{% from "../components/macros.njk" import staticLink %}
 
 {% block guideContent %}
   {% set section = sections[sectionIndex] %}
   {% set previous = sections[sectionIndex - 1] %}
   {% set next = sections[sectionIndex + 1] %}
-  {% set sectionHeading = "h2" if topicContent.titleIsPrimary else "h3" %}
-  {% set stepHeading = "h3" if topicContent.titleIsPrimary else "h4" %}
-  {% set stepSubheading = "h4" if topicContent.titleIsPrimary else "h5" %}
-
   <ol class="govuk-list dps-walkthrough-steps" aria-label="Sections in this walkthrough">
     {% for entry in sections %}
       <li>
         {% if loop.index0 == sectionIndex %}
           <strong class="dps-walkthrough-steps__current" aria-current="step">{{ loop.index }}. {{ entry.title }}</strong>
-        {% elif entry.href %}
-          <a class="govuk-link govuk-link--no-visited-state" href="{{ entry.href }}">{{ loop.index }}. {{ entry.title }}</a>
         {% else %}
-          {{ staticLink(loop.index ~ ". " ~ entry.title) }}
+          <a class="govuk-link govuk-link--no-visited-state" href="{{ entry.href }}">{{ loop.index }}. {{ entry.title }}</a>
         {% endif %}
       </li>
     {% endfor %}
@@ -25,43 +18,14 @@
 
   <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
 
-  <{{ sectionHeading }} class="govuk-heading-m">
+  <h2 class="govuk-heading-m">
     <span class="govuk-caption-m">Section {{ sectionIndex + 1 }} of {{ sections.length }}</span>
     {{ section.title }}
-  </{{ sectionHeading }}>
-  {% if section.intro %}
-    <p class="govuk-body">{{ section.intro }}</p>
-  {% endif %}
+  </h2>
+  {{ body | safe }}
 
-  {% for item in section.rows %}
-    <section class="dps-guide-example">
-      <div>
-        <{{ stepHeading }} class="govuk-heading-m">{{ item.title }}</{{ stepHeading }}>
-        {% for block in item.blocks %}
-          {% if block.heading %}
-            <{{ stepSubheading }} class="govuk-heading-s">{{ block.heading }}</{{ stepSubheading }}>
-          {% elif block.items %}
-            <ul class="govuk-list govuk-list--bullet">
-              {% for bullet in block.items %}
-                <li>{{ bullet }}</li>
-              {% endfor %}
-            </ul>
-          {% else %}
-            <p class="govuk-body">{{ block }}</p>
-          {% endif %}
-        {% endfor %}
-      </div>
-      {% if item.image %}
-        <img src="/public/images{{ topicUrls[activeTopic] }}/{{ item.image.file }}" width="{{ item.image.width }}" height="{{ item.image.height }}" alt="{{ item.image.alt }}" loading="lazy">
-      {% endif %}
-    </section>
-  {% endfor %}
-
-  {% if section.action %}
-    <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
-    <{{ stepHeading }} class="govuk-heading-m">{{ section.action.heading }}</{{ stepHeading }}>
-    <p class="govuk-body">{{ section.action.body }}</p>
-    {{ govukButton({ text: section.action.text, href: section.action.href }) }}
+  {% if button %}
+    {{ govukButton({ text: button.text, href: button.href }) }}
   {% endif %}
 
   {% if previous.href or next.href %}

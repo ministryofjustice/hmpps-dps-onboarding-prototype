@@ -1,21 +1,33 @@
 {
+  "title": "Help using Official Visits",
   "groups": [
     {
       "topics": [
-        { "id": "overview", "title": "Official visits overview" },
-        { "id": "roles-and-access", "title": "Roles and access" }
+        { "id": "overview", "title": "Official visits overview", "file": "overview.md" },
+        { "id": "roles-and-access", "title": "Roles and access", "file": "roles-and-access.md" }
       ]
     },
     {
       "title": "Complete tasks",
       "topics": [
-        { "id": "booking-an-official-visit", "title": "Booking an official visit" }
+        {
+          "id": "booking-an-official-visit",
+          "title": "Booking an official visit",
+          "layout": "illustrated",
+          "sections": [
+            "find-the-prisoner.md",
+            "choose-the-visit-type-date-and-time.md",
+            "select-visitors.md",
+            "add-optional-information.md",
+            "check-and-book-the-visit.md"
+          ]
+        }
       ]
     },
     {
       "title": "Support",
       "topics": [
-        { "id": "contact-us", "title": "Contact" }
+        { "id": "contact-us", "title": "Contact", "file": "contact-us.md" }
       ]
     }
   ]

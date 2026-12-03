@@ -10,6 +10,8 @@
     "@ministryofjustice/frontend": "^11.1.0",
     "@ministryofjustice/hmpps-connect-dps-components": "^6.4.0",
     "govuk-frontend": "6.5.1",
-    "govuk-prototype-kit": "13.20.5"
+    "govuk-prototype-kit": "13.20.5",
+    "image-size": "^2.3.0",
+    "markdown-it": "^14.3.3"
   }
 }

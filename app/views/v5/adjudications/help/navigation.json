@@ -1,9 +1,10 @@
 {
+  "title": "Help using Adjudications",
   "groups": [
     {
       "topics": [
-        { "id": "overview", "title": "Adjudications overview" },
-        { "id": "roles-and-access", "title": "Roles and access" }
+        { "id": "overview", "title": "Adjudications overview", "file": "overview.md" },
+        { "id": "roles-and-access", "title": "Roles and access", "file": "roles-and-access.md" }
       ]
     },
     {
@@ -12,7 +13,24 @@
         {
           "title": "Reports",
           "topics": [
-            { "id": "creating-a-report", "title": "Creating a report" },
+            {
+              "id": "creating-a-report",
+              "title": "Creating a report",
+              "layout": "illustrated",
+              "sections": [
+                "find-the-prisoner.md",
+                "enter-the-incident-details.md",
+                "describe-the-offence.md",
+                "add-supporting-information-and-a-statement.md",
+                "check-and-submit.md"
+              ],
+              "buttons": {
+                "check-and-submit.md": {
+                  "text": "Start a new report",
+                  "href": "#"
+                }
+              }
+            },
             { "id": "reviewing-reports", "title": "Reviewing reports" },
             { "id": "viewing-your-completed-reports", "title": "Viewing your completed reports" }
           ]
@@ -29,7 +47,14 @@
     {
       "title": "Support",
       "topics": [
-        { "id": "contact-us", "title": "Contact" }
+        {
+          "id": "contact-us",
+          "title": "Contact",
+          "file": "contact-us.md",
+          "newTabLinks": [
+            "https://www.smartsurvey.co.uk/s/43EWY0/"
+          ]
+        }
       ]
     }
   ]
